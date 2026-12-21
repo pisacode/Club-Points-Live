@@ -1,0 +1,71 @@
+# This file exists so pnpm treats `templates/next-sqlite` as its OWN root and
+# does not walk up into Tellop's workspace. A user's app is not a Tellop
+# package: it has its own manifest, its own lockfile and its own store entry,
+# and Tellop's catalog must never be able to move a dependency inside it. There
+# is deliberately no `catalog:` reference anywhere in this directory.
+#
+# The supply-chain policy is copied deliberately rather than inherited, because
+# this is the thing a non-coder's app is built from and it gets the same 14-day
+# quarantine and the same default-deny on lifecycle scripts. `minimumReleaseAge`
+# is the mechanism behind the qualification process in
+# `docs/templates/qualification.md`: a candidate bump whose dependency was
+# published less than 14 days ago cannot resolve here at all, so the quarantine
+# is enforced by the installer rather than by somebody remembering it.
+packages: []
+
+# 14 days in minutes.
+minimumReleaseAge: 20160
+# Security exception, 2026-10-26: GHSA-2464-fhr4-w9xw. Exact Next closure only.
+minimumReleaseAgeExclude:
+  - "next@16.4.3"
+  - "@next/env@16.4.3"
+  - "@next/swc-darwin-x64@16.4.3"
+  - "@next/swc-darwin-arm64@16.4.3"
+  - "@next/swc-linux-x64-gnu@16.4.3"
+  - "@next/swc-linux-x64-musl@16.4.3"
+  - "@next/swc-win32-x64-msvc@16.4.3"
+  - "@next/swc-linux-arm64-gnu@16.4.3"
+  - "@next/swc-linux-arm64-musl@16.4.3"
+  - "@next/swc-win32-arm64-msvc@16.4.3"
+
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+onlyBuiltDependencies: []
+ignoredBuiltDependencies: []
+allowBuilds:
+  # `sharp` arrives as a transitive optional dependency of Next and its install
+  # script compiles native code from source when no prebuilt binary matches.
+  # Denied: this template serves no optimized images, a generated app has no
+  # reason to run a compiler at install time, and "denied" here means the script
+  # never runs rather than failing the install. Re-decide this only alongside a
+  # qualification snapshot that actually ships `next/image` optimization.
+  sharp: false
+  #
+  # There is deliberately no row for `lightningcss` or `recharts`, and that is a
+  # measurement rather than an oversight. Both publish a `prepare` script, which
+  # reads like something that runs at install time and does not: for a dependency
+  # resolved from the registry, pnpm runs `prepare` only for source checkouts. The
+  # whole starting kit was installed under this file with an empty
+  # `onlyBuiltDependencies`, and nothing was ignored and nothing was refused -
+  # while the same install of a package that really does carry an install script
+  # was refused by name. So the denial above is live and simply has nothing to say
+  # about these two, and writing a denial for something that does not happen would
+  # read as a measurement without being one. Evidence:
+  # docs/templates/kit-qualification.md §3.
+
+# Pinned for the same reasons as the root workspace, each measured on this exact
+# pnpm in P1.10. `blockExoticSubdeps` pins a default that a hostile project file
+# saying `false` would otherwise defeat; `trustLockfile: false` refuses to take a
+# lockfile's word for a resolution the policy would have rejected.
+#
+# `trustPolicy: no-downgrade` is deliberately NOT here: it needs registry
+# metadata on every install and would make an offline install of a qualified
+# template impossible. It belongs to the online qualification step that produces
+# the lockfile, which is where `packages/containment/src/install-policy.ts`
+# already applies it.
+blockExoticSubdeps: true
+trustLockfile: false
+
+# Security patch for the SDK's exact vulnerable axios pin (2026-10-26).
+overrides:
+  "@stellar/stellar-sdk@16.3.0>axios": 1.20.0

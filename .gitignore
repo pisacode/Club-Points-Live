@@ -1,0 +1,220 @@
+# Tellop keeps these out of your project history.
+#
+# This file is a convenience: it keeps the list of changes readable. The
+# check that actually refuses these is in Tellop itself, so editing this file
+# cannot make a saved sign-in end up in your history.
+
+# Settings files that hold sign-ins.
+.env
+.env.*
+*.env
+.envrc
+
+# Keys, certificates and saved sign-ins.
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.asc
+*.gpg
+*.ppk
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*.crt
+*.cer
+*.der
+*.csr
+*.mobileprovision
+*.provisionprofile
+*.p7b
+*.p7c
+.npmrc
+.netrc
+_netrc
+.pgpass
+.git-credentials
+credentials
+credentials.json
+credentials.yaml
+credentials.yml
+credentials.toml
+credentials.ini
+credentials.cfg
+credentials.conf
+credentials.txt
+credentials.csv
+credentials.properties
+credentials[-_.]*.json
+credentials[-_.]*.yaml
+credentials[-_.]*.yml
+credentials[-_.]*.toml
+credentials[-_.]*.ini
+credentials[-_.]*.cfg
+credentials[-_.]*.conf
+credentials[-_.]*.txt
+credentials[-_.]*.csv
+credentials[-_.]*.properties
+credential.json
+credential.yaml
+credential.yml
+credential.toml
+credential.ini
+credential.cfg
+credential.conf
+credential.txt
+credential.csv
+credential.properties
+credential[-_.]*.json
+credential[-_.]*.yaml
+credential[-_.]*.yml
+credential[-_.]*.toml
+credential[-_.]*.ini
+credential[-_.]*.cfg
+credential[-_.]*.conf
+credential[-_.]*.txt
+credential[-_.]*.csv
+credential[-_.]*.properties
+secrets.json
+secrets.yaml
+secrets.yml
+secrets.toml
+secrets.ini
+secrets.cfg
+secrets.conf
+secrets.txt
+secrets.csv
+secrets.properties
+secrets[-_.]*.json
+secrets[-_.]*.yaml
+secrets[-_.]*.yml
+secrets[-_.]*.toml
+secrets[-_.]*.ini
+secrets[-_.]*.cfg
+secrets[-_.]*.conf
+secrets[-_.]*.txt
+secrets[-_.]*.csv
+secrets[-_.]*.properties
+secret.json
+secret.yaml
+secret.yml
+secret.toml
+secret.ini
+secret.cfg
+secret.conf
+secret.txt
+secret.csv
+secret.properties
+secret[-_.]*.json
+secret[-_.]*.yaml
+secret[-_.]*.yml
+secret[-_.]*.toml
+secret[-_.]*.ini
+secret[-_.]*.cfg
+secret[-_.]*.conf
+secret[-_.]*.txt
+secret[-_.]*.csv
+secret[-_.]*.properties
+service-account*.json
+# ...but a folder with one of these names holds your own work, so it is kept.
+!credential*/
+!secret*/
+
+# Your app’s stored information and the working files beside it.
+*.sqlite
+*.sqlite3
+*.db
+*.db3
+*.mdb
+*.realm
+*-wal
+*-shm
+*.db-journal
+*.sqlite-journal
+.data/
+
+# Records of what ran.
+*.log
+/logs/
+/log/
+
+# What the app wrote while it was running.
+.tellop/
+/.tellop-temp/
+.session/
+/app-data/
+/appdata/
+/userdata/
+session-state/
+session-data/
+sessions-data/
+engine-state/
+
+# Produced from your project rather than part of it.
+node_modules/
+/dist/
+/out/
+/release/
+/coverage/
+.next/
+.turbo/
+.turbopack/
+.vite/
+.webpack/
+.parcel-cache/
+.cache/
+*.tsbuildinfo
+/next-env.d.ts
+*.asar
+
+# Tellop’s written view of the work under way. Tellop keeps the real record.
+/plans/
+
+# The rules Tellop gives the AI that builds your app. Tellop keeps the real copy.
+/AGENTS.md
+!/AGENTS.md/
+
+# Files your computer leaves behind.
+.DS_Store
+.AppleDouble
+Thumbs.db
+desktop.ini
+
+# Working files another program left behind.
+*.tmp
+*.temp
+*.swp
+*.swo
+~$*
+.#*
+
+# Pictures of your screen.
+[Ss]creen[Ss]hot*.png
+[Ss]creen[Ss]hot*.jpg
+[Ss]creen[Ss]hot*.jpeg
+[Ss]creen[Ss]hot*.webp
+[Ss]creen[Ss]hot*.heic
+[Ss]creen [Ss]hot*.png
+[Ss]creen [Ss]hot*.jpg
+[Ss]creen [Ss]hot*.jpeg
+[Ss]creen [Ss]hot*.webp
+[Ss]creen [Ss]hot*.heic
+[Ee]kran [Rr]esmi*.png
+[Ee]kran [Rr]esmi*.jpg
+[Ee]kran [Rr]esmi*.jpeg
+[Ee]kran [Rr]esmi*.webp
+[Ee]kran [Rr]esmi*.heic
+[Ee]kran görüntüsü*.png
+[Ee]kran görüntüsü*.jpg
+[Ee]kran görüntüsü*.jpeg
+[Ee]kran görüntüsü*.webp
+[Ee]kran görüntüsü*.heic
+[Ee]kran goruntusu*.png
+[Ee]kran goruntusu*.jpg
+[Ee]kran goruntusu*.jpeg
+[Ee]kran goruntusu*.webp
+[Ee]kran goruntusu*.heic
