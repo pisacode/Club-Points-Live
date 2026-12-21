@@ -5,7 +5,7 @@
 //! money changes hands.
 #![no_std]
 
-use soroban_sdk::{contract, contracterror, contractimpl, contracttype, panic_with_error, Symbol, Vec};
+use soroban_sdk::{contract, contracterror, contractimpl, contracttype, Env, Symbol, Vec};
 use stellar_access::ownable;
 use stellar_macros::only_owner;
 
@@ -41,7 +41,7 @@ pub enum Error {
     TooManyPoints = 901,
     /// The member's total would go past the most one member can hold.
     TotalTooLarge = 902,
-    /// The member's name is empty or longer than 32 characters.
+    /// The member's name is empty. A symbol already holds at most 32 characters.
     BadName = 903,
 }
 
@@ -70,8 +70,7 @@ impl Points {
     /// Coordinator only: adds points to one member's total.
     #[only_owner]
     pub fn award(e: &Env, member: Symbol, points: u32) -> Result<u32, Error> {
-        let length = member.len();
-        if length == 0 || length > 32 {
+        if member == Symbol::new(e, "") {
             return Err(Error::BadName);
         }
         if points == 0 {

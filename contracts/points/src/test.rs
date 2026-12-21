@@ -94,16 +94,13 @@ fn zero_points_is_refused_and_the_total_stays() {
 }
 
 #[test]
-fn a_name_that_is_empty_or_too_long_is_refused() {
+fn an_empty_name_is_refused() {
     let (e, _coordinator, points) = with_coordinator();
     assert_eq!(points.try_award(&name(&e, ""), &1), Err(Ok(Error::BadName)));
+    // A symbol can hold at most 32 characters, so a 32-character name is the longest one there is.
     let longest = "a".repeat(32);
     assert_eq!(points.award(&name(&e, &longest), &1), 1);
-    let one_more = "a".repeat(33);
-    assert_eq!(
-        points.try_award(&name(&e, &one_more), &1),
-        Err(Ok(Error::BadName))
-    );
+    assert_eq!(points.total(&name(&e, &longest)), 1);
 }
 
 #[test]
