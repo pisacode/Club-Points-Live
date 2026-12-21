@@ -71,7 +71,11 @@ fn the_biggest_total_and_the_one_past_it() {
     }
     let rest = MAX_TOTAL - awards * largest_award;
     assert!(rest < largest_award);
-    let total = points.award(&ali, &rest);
+    let total = if rest == 0 {
+        points.total(&ali)
+    } else {
+        points.award(&ali, &rest)
+    };
     assert_eq!(total, MAX_TOTAL);
     assert_eq!(points.total(&ali), MAX_TOTAL);
     // Anything after the limit is refused, and the total stays where it was.
@@ -115,12 +119,13 @@ fn only_the_coordinator_awards() {
 }
 
 #[test]
-#[should_panic]
 fn the_constructor_needs_no_signature() {
     // Registered without mocking signatures: a constructor that asked for one would fail here.
     let e = new_env();
     let coordinator = Address::generate(&e);
-    e.register(Points, PointsArgs::__constructor(&coordinator));
+    let id = e.register(Points, PointsArgs::__constructor(&coordinator));
+    let points = PointsClient::new(&e, &id);
+    assert_eq!(points.total(&name(&e, "Mina")), 0);
 }
 
 #[test]
