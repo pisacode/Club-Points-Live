@@ -148,15 +148,15 @@ function OutcomeLine({ outcome, locale }: { readonly outcome: Outcome | null; re
 
 function Header({ locale }: { readonly locale: Locale }) {
   return (
-    <header className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-6 md:px-10" id="top">
-      <span className="flex items-center gap-3">
+    <header className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-6 py-6 md:px-10" id="top">
+      <span className="flex flex-wrap items-center gap-3">
         <span className="font-heading text-xl font-bold tracking-tight">{t('app.title', locale)}</span>
         <span className="rounded-full border border-dashed border-border px-3 py-1 text-xs font-medium text-muted-foreground">
           {t('points.badge', locale)}
         </span>
       </span>
       <span className="relative inline-flex">
-        <span className="absolute -top-3 left-5 h-6 w-20 -rotate-3 bg-primary/20" />
+        <span className="absolute inset-x-0 top-0 h-6 -rotate-3 bg-primary/20" />
         <span className="relative rotate-2 px-3 py-1 text-sm font-medium">{t('points.live', locale)}</span>
       </span>
     </header>
@@ -646,7 +646,7 @@ export function PointsBoard({
   const members = useMemo(() => CLUB_MEMBERS, []);
 
   return (
-    <main className="min-h-full bg-background font-sans text-foreground">
+    <main className="min-h-full overflow-x-clip bg-background font-sans text-foreground">
       {preview ? (
         <div className="mx-auto max-w-4xl px-6 pt-4 md:px-10">
           <a className="text-sm underline underline-offset-4" href="/.tellop/door/as">
