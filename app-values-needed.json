@@ -1,0 +1,14 @@
+{
+  "record": "tellop-app-values-needed",
+  "version": 1,
+  "measured": true,
+  "scanned": 175,
+  "refusedCount": 89,
+  "refusedReasons": [
+    "reserved",
+    "too-short",
+    "browser-visible"
+  ],
+  "suppliedLater": [],
+  "needs": []
+}
