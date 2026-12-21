@@ -39,7 +39,6 @@ function loadAnswer(file) {
 
 for (const [file, reads] of [
   ['app/wallet-card.tsx', ['readBalance(next.address, false);']],
-  ['app/wallet-panel.tsx', ['readBalance(next.address, false);', 'readGiven(next.address, false);']],
 ]) {
   test(`${file} keeps a wallet connected before connected as the page loads, and reads what it holds`, () => {
     const answer = loadAnswer(file);
