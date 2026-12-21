@@ -35,10 +35,11 @@ const startedIn = process.cwd();
 process.chdir(projectRoot);
 process.env.APP_DATA_FILE = path.join(scratch, 'app.db');
 
-const { DataError, MAX_NOTE_LENGTH, addNoteFor, closeStorage, findPerson, listNotesFor, modelAction, modelBatch, removeNoteFor, savePerson } =
+const { DataError, MAX_AWARD_POINTS, MAX_NOTE_LENGTH, MAX_SERVICE_LENGTH, addAwardFor, addNoteFor, closeStorage, findPerson, listAwardsFor, listNotesFor, memberTotalsFor, modelAction, modelBatch, removeNoteFor, savePerson } =
   await import('../lib/data/index.js');
 const { PRIMARY_TEST_USER, TEST_USERS, seedTestUsers } = await import('../lib/data/test-users.js');
 const notesRoute = await import('../app/api/notes/route.js');
+const awardsRoute = await import('../app/api/awards/route.js');
 
 const [personA, personB] = TEST_USERS;
 
@@ -268,6 +269,76 @@ test('sample information is refused on an app that says it is live', async () =>
   } finally {
     if (was === undefined) delete process.env.NODE_ENV;
     else process.env.NODE_ENV = was;
+  }
+});
+
+test('an award is saved against its owner and counted per member, and only its owner sees it', async () => {
+  const owner = 'award-owner';
+  const first = await addAwardFor(owner, { member: 'Mina', points: 4, service: 'Food bank shift' }, { name: 'Coordinator', now: () => new Date('2026-01-01T00:00:00.000Z') });
+  assert.equal(first.member, 'Mina');
+  assert.equal(first.points, 4);
+  assert.equal(first.service, 'Food bank shift');
+  await addAwardFor(owner, { member: 'Mina', points: 2, service: '' }, { name: 'Coordinator', now: () => new Date('2026-01-02T00:00:00.000Z') });
+  await addAwardFor(owner, { member: 'Ali', points: 5, service: '' }, { now: () => new Date('2026-01-03T00:00:00.000Z') });
+  assert.deepEqual((await memberTotalsFor(owner)).map((row) => row.member), ['Mina', 'Ali', 'Sam']);
+  assert.deepEqual(await memberTotalsFor(owner), [
+    { member: 'Mina', points: 6 },
+    { member: 'Ali', points: 5 },
+    { member: 'Sam', points: 0 },
+  ]);
+  assert.deepEqual((await listAwardsFor(owner)).map((award) => award.points), [4, 2, 5]);
+  // Another person's store does not see these awards.
+  assert.deepEqual(await listAwardsFor(personA.id), []);
+  assert.deepEqual(await memberTotalsFor(personA.id), [
+    { member: 'Mina', points: 0 },
+    { member: 'Ali', points: 0 },
+    { member: 'Sam', points: 0 },
+  ]);
+  // The same award saved again at the same moment is not doubled.
+  assert.equal(await addAwardFor(owner, { member: 'Mina', points: 4, service: 'Food bank shift' }, { name: 'Coordinator', now: () => new Date('2026-01-01T00:00:00.000Z') }), undefined);
+  // A duplicate sent at a different moment is a new award.
+  assert.equal(typeof (await addAwardFor(owner, { member: 'Mina', points: 4, service: 'Food bank shift' }, { name: 'Coordinator', now: () => new Date('2026-01-01T00:00:01.000Z') }))?.id, 'number');
+});
+
+test('a bad award is refused in words a person can read', async () => {
+  await assert.rejects(() => addAwardFor('award-refusals', { member: '', points: 1 }), (error) => error instanceof DataError && error.messageKey === 'error.pointsMemberMissing');
+  await assert.rejects(() => addAwardFor('award-refusals', { member: 'Mina', points: 0 }), (error) => error.messageKey === 'error.pointsAmount');
+  await assert.rejects(() => addAwardFor('award-refusals', { member: 'Mina', points: 1.5 }), (error) => error.messageKey === 'error.pointsAmount');
+  await assert.rejects(() => addAwardFor('award-refusals', { member: 'Mina', points: MAX_AWARD_POINTS + 1 }), (error) => error.messageKey === 'error.pointsTooMany');
+  await assert.rejects(() => addAwardFor('award-refusals', { member: 'Mina', points: 1, service: 'x'.repeat(MAX_SERVICE_LENGTH + 1) }), (error) => error.messageKey === 'error.pointsServiceTooLong');
+  await assert.rejects(() => listAwardsFor('   '), (error) => error.messageKey === 'error.ownerMissing');
+  await assert.rejects(() => memberTotalsFor('   '), (error) => error.messageKey === 'error.ownerMissing');
+});
+
+test('only the coordinator can save an award through the awards address, and a non-JSON body is refused first', async () => {
+  const PERSON = Symbol.for('tellop.person');
+  const member = Object.freeze({ id: `p_${'o'.repeat(22)}`, name: null, role: 'member' });
+  const owner = Object.freeze({ id: 'owner', name: null, role: 'owner' });
+  const call = (method, body, type = 'application/json') => awardsRoute[method](new Request(`http://app.invalid/api/awards`, {
+    method, ...(body === null ? {} : { headers: { 'content-type': type }, body: JSON.stringify(body) }),
+  }));
+  globalThis[PERSON] = async () => member;
+  try {
+    assert.equal((await call('GET', null)).status, 200);
+    const refused = await call('POST', { member: 'mina', points: 3, service: 'shift' });
+    assert.equal(refused.status, 403);
+    assert.deepEqual(await refused.json(), { problem: 'error.pointsNotCoordinator' });
+    assert.equal((await call('POST', { member: 'mina', points: 3 }, 'text/plain')).status, 415);
+  } finally {
+    delete globalThis[PERSON];
+  }
+  globalThis[PERSON] = async () => owner;
+  try {
+    const saved = await call('POST', { member: 'mina', points: 3, service: 'shift' });
+    assert.equal(saved.status, 201);
+    assert.equal((await saved.json()).award.member, 'Mina');
+    const bad = await call('POST', { member: 'nobody', points: 3 });
+    assert.equal(bad.status, 400);
+    assert.deepEqual(await bad.json(), { problem: 'error.pointsMemberMissing' });
+    const totals = await (await call('GET', null)).json();
+    assert.deepEqual(totals.totals.find((row) => row.member === 'Mina'), { member: 'Mina', points: 3 });
+  } finally {
+    delete globalThis[PERSON];
   }
 });
 

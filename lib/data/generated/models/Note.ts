@@ -378,14 +378,6 @@ export type NoteUncheckedUpdateManyWithoutOwnerNestedInput = {
   deleteMany?: Prisma.NoteScalarWhereInput | Prisma.NoteScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type NoteCreateWithoutOwnerInput = {
   body: string
   createdAt: string

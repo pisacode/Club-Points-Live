@@ -167,6 +167,7 @@ export type PersonWhereInput = {
   name?: Prisma.StringFilter<"Person"> | string
   isSample?: Prisma.BoolFilter<"Person"> | boolean
   notes?: Prisma.NoteListRelationFilter
+  awards?: Prisma.AwardListRelationFilter
 }
 
 export type PersonOrderByWithRelationInput = {
@@ -174,6 +175,7 @@ export type PersonOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   isSample?: Prisma.SortOrder
   notes?: Prisma.NoteOrderByRelationAggregateInput
+  awards?: Prisma.AwardOrderByRelationAggregateInput
 }
 
 export type PersonWhereUniqueInput = Prisma.AtLeast<{
@@ -184,6 +186,7 @@ export type PersonWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Person"> | string
   isSample?: Prisma.BoolFilter<"Person"> | boolean
   notes?: Prisma.NoteListRelationFilter
+  awards?: Prisma.AwardListRelationFilter
 }, "id">
 
 export type PersonOrderByWithAggregationInput = {
@@ -209,6 +212,7 @@ export type PersonCreateInput = {
   name: string
   isSample?: boolean
   notes?: Prisma.NoteCreateNestedManyWithoutOwnerInput
+  awards?: Prisma.AwardCreateNestedManyWithoutOwnerInput
 }
 
 export type PersonUncheckedCreateInput = {
@@ -216,6 +220,7 @@ export type PersonUncheckedCreateInput = {
   name: string
   isSample?: boolean
   notes?: Prisma.NoteUncheckedCreateNestedManyWithoutOwnerInput
+  awards?: Prisma.AwardUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type PersonUpdateInput = {
@@ -223,6 +228,7 @@ export type PersonUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isSample?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NoteUpdateManyWithoutOwnerNestedInput
+  awards?: Prisma.AwardUpdateManyWithoutOwnerNestedInput
 }
 
 export type PersonUncheckedUpdateInput = {
@@ -230,6 +236,7 @@ export type PersonUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isSample?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NoteUncheckedUpdateManyWithoutOwnerNestedInput
+  awards?: Prisma.AwardUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type PersonCreateManyInput = {
@@ -281,6 +288,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type PersonCreateNestedOneWithoutAwardsInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutAwardsInput, Prisma.PersonUncheckedCreateWithoutAwardsInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutAwardsInput
+  connect?: Prisma.PersonWhereUniqueInput
+}
+
+export type PersonUpdateOneRequiredWithoutAwardsNestedInput = {
+  create?: Prisma.XOR<Prisma.PersonCreateWithoutAwardsInput, Prisma.PersonUncheckedCreateWithoutAwardsInput>
+  connectOrCreate?: Prisma.PersonCreateOrConnectWithoutAwardsInput
+  upsert?: Prisma.PersonUpsertWithoutAwardsInput
+  connect?: Prisma.PersonWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutAwardsInput, Prisma.PersonUpdateWithoutAwardsInput>, Prisma.PersonUncheckedUpdateWithoutAwardsInput>
+}
+
 export type PersonCreateNestedOneWithoutNotesInput = {
   create?: Prisma.XOR<Prisma.PersonCreateWithoutNotesInput, Prisma.PersonUncheckedCreateWithoutNotesInput>
   connectOrCreate?: Prisma.PersonCreateOrConnectWithoutNotesInput
@@ -295,16 +316,62 @@ export type PersonUpdateOneRequiredWithoutNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PersonUpdateToOneWithWhereWithoutNotesInput, Prisma.PersonUpdateWithoutNotesInput>, Prisma.PersonUncheckedUpdateWithoutNotesInput>
 }
 
+export type PersonCreateWithoutAwardsInput = {
+  id: string
+  name: string
+  isSample?: boolean
+  notes?: Prisma.NoteCreateNestedManyWithoutOwnerInput
+}
+
+export type PersonUncheckedCreateWithoutAwardsInput = {
+  id: string
+  name: string
+  isSample?: boolean
+  notes?: Prisma.NoteUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type PersonCreateOrConnectWithoutAwardsInput = {
+  where: Prisma.PersonWhereUniqueInput
+  create: Prisma.XOR<Prisma.PersonCreateWithoutAwardsInput, Prisma.PersonUncheckedCreateWithoutAwardsInput>
+}
+
+export type PersonUpsertWithoutAwardsInput = {
+  update: Prisma.XOR<Prisma.PersonUpdateWithoutAwardsInput, Prisma.PersonUncheckedUpdateWithoutAwardsInput>
+  create: Prisma.XOR<Prisma.PersonCreateWithoutAwardsInput, Prisma.PersonUncheckedCreateWithoutAwardsInput>
+  where?: Prisma.PersonWhereInput
+}
+
+export type PersonUpdateToOneWithWhereWithoutAwardsInput = {
+  where?: Prisma.PersonWhereInput
+  data: Prisma.XOR<Prisma.PersonUpdateWithoutAwardsInput, Prisma.PersonUncheckedUpdateWithoutAwardsInput>
+}
+
+export type PersonUpdateWithoutAwardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isSample?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NoteUpdateManyWithoutOwnerNestedInput
+}
+
+export type PersonUncheckedUpdateWithoutAwardsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  isSample?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NoteUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
 export type PersonCreateWithoutNotesInput = {
   id: string
   name: string
   isSample?: boolean
+  awards?: Prisma.AwardCreateNestedManyWithoutOwnerInput
 }
 
 export type PersonUncheckedCreateWithoutNotesInput = {
   id: string
   name: string
   isSample?: boolean
+  awards?: Prisma.AwardUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type PersonCreateOrConnectWithoutNotesInput = {
@@ -327,12 +394,14 @@ export type PersonUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isSample?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  awards?: Prisma.AwardUpdateManyWithoutOwnerNestedInput
 }
 
 export type PersonUncheckedUpdateWithoutNotesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   isSample?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  awards?: Prisma.AwardUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -342,10 +411,12 @@ export type PersonUncheckedUpdateWithoutNotesInput = {
 
 export type PersonCountOutputType = {
   notes: number
+  awards: number
 }
 
 export type PersonCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   notes?: boolean | PersonCountOutputTypeCountNotesArgs
+  awards?: boolean | PersonCountOutputTypeCountAwardsArgs
 }
 
 /**
@@ -365,12 +436,20 @@ export type PersonCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.NoteWhereInput
 }
 
+/**
+ * PersonCountOutputType without action
+ */
+export type PersonCountOutputTypeCountAwardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AwardWhereInput
+}
+
 
 export type PersonSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   isSample?: boolean
   notes?: boolean | Prisma.Person$notesArgs<ExtArgs>
+  awards?: boolean | Prisma.Person$awardsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["person"]>
 
@@ -395,6 +474,7 @@ export type PersonSelectScalar = {
 export type PersonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "isSample", ExtArgs["result"]["person"]>
 export type PersonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   notes?: boolean | Prisma.Person$notesArgs<ExtArgs>
+  awards?: boolean | Prisma.Person$awardsArgs<ExtArgs>
   _count?: boolean | Prisma.PersonCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PersonIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -404,6 +484,7 @@ export type $PersonPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Person"
   objects: {
     notes: Prisma.$NotePayload<ExtArgs>[]
+    awards: Prisma.$AwardPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -804,6 +885,7 @@ readonly fields: PersonFieldRefs;
 export interface Prisma__PersonClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   notes<T extends Prisma.Person$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  awards<T extends Prisma.Person$awardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Person$awardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AwardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1248,6 +1330,30 @@ export type Person$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.NoteScalarFieldEnum | Prisma.NoteScalarFieldEnum[]
+}
+
+/**
+ * Person.awards
+ */
+export type Person$awardsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Award
+   */
+  select?: Prisma.AwardSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Award
+   */
+  omit?: Prisma.AwardOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AwardInclude<ExtArgs> | null
+  where?: Prisma.AwardWhereInput
+  orderBy?: Prisma.AwardOrderByWithRelationInput | Prisma.AwardOrderByWithRelationInput[]
+  cursor?: Prisma.AwardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AwardScalarFieldEnum | Prisma.AwardScalarFieldEnum[]
 }
 
 /**

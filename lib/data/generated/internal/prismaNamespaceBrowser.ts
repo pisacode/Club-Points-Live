@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Person: 'Person',
+  Award: 'Award',
   Note: 'Note'
 } as const
 
@@ -75,6 +76,18 @@ export const PersonScalarFieldEnum = {
 } as const
 
 export type PersonScalarFieldEnum = (typeof PersonScalarFieldEnum)[keyof typeof PersonScalarFieldEnum]
+
+
+export const AwardScalarFieldEnum = {
+  id: 'id',
+  ownerId: 'ownerId',
+  member: 'member',
+  points: 'points',
+  service: 'service',
+  createdAt: 'createdAt'
+} as const
+
+export type AwardScalarFieldEnum = (typeof AwardScalarFieldEnum)[keyof typeof AwardScalarFieldEnum]
 
 
 export const NoteScalarFieldEnum = {

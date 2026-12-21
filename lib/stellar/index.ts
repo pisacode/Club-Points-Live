@@ -65,6 +65,16 @@ export { fundWithTestMoney } from './friendbot.ts';
 export type { FundResult } from './friendbot.ts';
 
 export {
+  POINTS_ERRORS,
+  POINTS_MAX_AWARD,
+  POINTS_MAX_TOTAL,
+  awardPoints,
+  pointsTotal,
+  pointsTotals,
+} from './points.ts';
+export type { PointsErrorName, PointsTotal } from './points.ts';
+
+export {
   FUNDRAISER_ERRORS,
   READ_ONLY_SOURCE,
   buildContribute,
@@ -96,7 +106,9 @@ export {
   SETTINGS_FILE,
   SETTINGS_LIMITS,
   contractRecordPath,
+  contractValuesPath,
   parseContractRecord,
+  parseContractValues,
   parseDeployment,
   parseSettings,
   readDeploymentText,
@@ -106,6 +118,8 @@ export type {
   ContractRecord,
   ContractRecordProblem,
   ContractRecordReading,
+  ContractValuesProblem,
+  ContractValuesReading,
   Deployment,
   DeploymentProblem,
   DeploymentReading,

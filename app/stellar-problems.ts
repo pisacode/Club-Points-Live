@@ -76,3 +76,16 @@ export function problemWords(reason: StellarProblem, locale: Locale): string {
   const key = Object.hasOwn(PROBLEM_MESSAGE_KEYS, reason) ? PROBLEM_MESSAGE_KEYS[reason] : FALLBACK_REASON_WORDS;
   return t(key, locale);
 }
+
+/**
+ * The words for a refused contract call: the points contract's own numbers,
+ * 900 to 903, each written out one by one (so the word check sees every key);
+ * any other number reads as the general refusal.
+ */
+export function callRefusalWords(code: unknown, locale: Locale): string {
+  if (code === 900) return t('error.pointsNotPositive', locale);
+  if (code === 901) return t('error.pointsTooMany', locale);
+  if (code === 902) return t('error.pointsTotalTooLarge', locale);
+  if (code === 903) return t('error.pointsBadName', locale);
+  return problemWords('call-refused', locale);
+}

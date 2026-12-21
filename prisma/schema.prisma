@@ -29,8 +29,22 @@ model Person {
   name     String
   isSample Boolean @default(false) @map("is_sample")
   notes    Note[]
+  awards   Award[]
 
   @@map("people")
+}
+
+model Award {
+  id        Int    @id @default(autoincrement())
+  ownerId   String @map("owner_id")
+  member    String
+  points    Int
+  service   String
+  createdAt String @map("created_at")
+  owner     Person @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, member], map: "awards_by_member")
+  @@map("awards")
 }
 
 model Note {

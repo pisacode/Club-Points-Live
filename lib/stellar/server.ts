@@ -26,14 +26,17 @@ import {
   OUTSIDE_CONTRACTS_MAX_BYTES,
   SETTINGS_FILE,
   contractRecordPath,
+  contractValuesPath,
   outsideContractIn,
   parseContractRecord,
+  parseContractValues,
   parseOutsideContracts,
   readDeploymentText,
   readSettingsText,
 } from './deployment.ts';
 import type {
   ContractRecordReading,
+  ContractValuesReading,
   DeploymentReading,
   OutsideContractReading,
   OutsideContractsProblem,
@@ -72,6 +75,19 @@ export async function loadContractRecord(name: string, projectRoot: string = pro
   const file = await readSmallFile(path.join(projectRoot, relative));
   if (file.kind === 'too-large') return { published: false, reason: 'too-large' };
   return parseContractRecord(file.kind === 'text' ? file.text : null);
+}
+
+/**
+ * The starting values of the contract in `contracts/<name>/` under
+ * `projectRoot`, checked: `stellar/contracts/<name>.values.json`. A name no
+ * contract folder can have is `missing`, and nothing is read for it.
+ */
+export async function loadContractValues(name: string, projectRoot: string = process.cwd()): Promise<ContractValuesReading> {
+  const relative = contractValuesPath(name);
+  if (relative === null) return { ok: false, reason: 'missing' };
+  const file = await readSmallFile(path.join(projectRoot, relative));
+  if (file.kind === 'too-large') return { ok: false, reason: 'too-large' };
+  return parseContractValues(file.kind === 'text' ? file.text : null);
 }
 
 /** `stellar/fundraiser.settings.json` under `projectRoot`, checked against `now`. */

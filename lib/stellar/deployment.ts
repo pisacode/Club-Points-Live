@@ -41,6 +41,12 @@ export const DEPLOYMENT_FILE = 'stellar/deployment.json';
 /** Where the fundraiser's settings live, from the project folder. */
 export const SETTINGS_FILE = 'stellar/fundraiser.settings.json';
 
+/** Where a contract's constructor values live, from the project folder: `stellar/contracts/<name>.values.json`. */
+export function contractValuesPath(name: unknown): string | null {
+  const relative = contractRecordPath(name);
+  return relative === null ? null : relative.replace(/\.json$/, '.values.json');
+}
+
 /** The largest file either reader accepts. Both are a few hundred bytes. */
 export const MAX_FILE_BYTES = 64 * 1024;
 
@@ -363,6 +369,35 @@ export function outsideContractIn(reading: OutsideContractsReading, name: string
   if (!reading.ok) return { listed: false, reason: reading.reason };
   const found = reading.contracts.find((contract) => contract.name === name);
   return found === undefined ? { listed: false, reason: 'not-listed' } : { listed: true, contractId: found.contractId };
+}
+
+/* ------------------------------------------------------------------------ */
+/* stellar/contracts/<name>.values.json                                     */
+/* ------------------------------------------------------------------------ */
+
+export type ContractValuesProblem = 'missing' | 'too-large' | 'not-json' | 'not-an-object';
+
+export type ContractValuesReading =
+  | { readonly ok: true; readonly values: Readonly<Record<string, unknown>> }
+  | { readonly ok: false; readonly reason: ContractValuesProblem };
+
+/**
+ * Checks the text of `stellar/contracts/<name>.values.json`: a flat object of
+ * the contract's starting values. A value the person still has to fill in is an
+ * empty string; the page shows that as "not set yet".
+ */
+export function parseContractValues(text: string | null | undefined): ContractValuesReading {
+  const no = (reason: ContractValuesProblem): ContractValuesReading => ({ ok: false, reason });
+  if (text === null || text === undefined) return no('missing');
+  if (text.length > MAX_FILE_BYTES) return no('too-large');
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return no('not-json');
+  }
+  if (!isPlainObject(value)) return no('not-an-object');
+  return { ok: true, values: Object.freeze({ ...value }) };
 }
 
 /* ------------------------------------------------------------------------ */
